@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>SWENSON Mobile QA — Dashboard</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f5f8;
+    color: #243247;
+    font-family: Arial, sans-serif;
+    line-height: 1.55;
+}
+
+header {
+    background: #17365d;
+    color: white;
+    padding: 30px 5%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    color: #d7e3f4;
+}
+
+nav {
+    background: white;
+    padding: 14px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    border-bottom: 1px solid #ddd;
+}
+
+nav a {
+    color: #17365d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    margin-bottom: 40px;
+    scroll-margin-top: 20px;
+}
+
+h2 {
+    color: #17365d;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.metric {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e1e5eb;
+}
+
+.metric strong {
+    display: block;
+    font-size: 32px;
+    color: #17365d;
+}
+
+.metric span {
+    color: #667085;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e1e5eb;
+    padding: 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 11px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.data-table th {
+    background: #edf2f8;
+}
+
+.defect-card {
+    background: white;
+    border: 1px solid #d8dee8;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.defect-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.defect-id {
+    font-weight: bold;
+    color: #17365d;
+}
+
+.priority {
+    background: #fff1d6;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.recommendation {
+    background: #edf4fc;
+    border-left: 4px solid #3675b9;
+    padding: 14px;
+    margin: 18px 0;
+}
+
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.evidence {
+    background: #f5f7fa;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.evidence img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background: #e8e8e8;
+    border-radius: 5px;
+}
+
+select, textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 16px;
+    border: 1px solid #cbd3df;
+    border-radius: 6px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+.notice {
+    background: #fff4d6;
+    border: 1px solid #ecd69b;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #667085;
+}
+
+@media(max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    main {
+        padding: 0 12px;
+    }
+
+    .defect-card {
+        padding: 16px;
+    }
+
+}
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="qa-work-volume-style">
+.qa-volume-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin:18px 0}
+.qa-volume-card{background:#fff;border:1px solid #e1e5eb;border-radius:10px;padding:18px;min-width:0}
+.qa-volume-card strong{display:block;font-size:27px;color:#17365d;margin-bottom:5px}
+.qa-volume-card span{font-size:13px;color:#667085;line-height:1.45}
+.qa-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.qa-evidence-card{background:#fff;border:1px solid #e1e5eb;border-radius:10px;padding:12px;min-width:0}
+.qa-evidence-card img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#f5f6f8;border-radius:6px}
+.qa-evidence-card p{font-size:13px;color:#566277;margin:8px 2px 2px}
+.qa-method-note{background:#fff7e8;border-left:4px solid #d99532;padding:14px 16px;border-radius:6px;margin:16px 0;font-size:13px;line-height:1.6}
+.qa-tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.qa-tool-card{background:#fff;border:1px solid #e1e5eb;border-radius:9px;padding:15px}
+.qa-tool-card b{display:block;color:#17365d;margin-bottom:5px}
+.qa-tool-card span{font-size:13px;color:#667085;line-height:1.45}
+.qa-report-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:16px 0}
+.qa-report-links a{display:block;background:#fff;border:1px solid #dce3ec;border-radius:8px;padding:12px 14px;color:#174a7e;text-decoration:none;font-weight:600}
+.qa-report-links a:hover{background:#edf4fb}
+.qa-report-links small{display:block;color:#667085;font-weight:400;margin-top:4px}
+@media(max-width:520px){.qa-volume-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qa-volume-card{padding:13px}.qa-volume-card strong{font-size:23px}}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>SWENSON Mobile QA</h1>
+
+<p>
+Панель контроля качества мобильной версии сайта
+</p>
+
+<p>
+Дата формирования:
+06.12.2026 01:26
+</p>
+
+</header>
+
+<nav>
+
+<a href="#overview">Общая сводка</a>
+
+<a href="#dom">Проверка структуры</a>
+
+<a href="#visual">Внешний вид</a>
+
+<a href="#performance">Производительность</a>
+
+<a href="#devices">Устройства</a>
+
+<a href="#defects">Дефекты</a>
+
+
+
+
+
+<span id="qa-evidence-nav"><a href="#qa-work-volume">Объём тестирования</a> <a href="#qa-automation-stack">Методика и инструменты</a> <a href="#qa-report-files">Файлы отчётов</a> <a href="#qa-device-evidence">Скриншоты устройств</a></span>
+</nav>
+
+<main>
+
+<div class="notice">
+
+<b>Важно:</b>
+
+Проверяется реальный сайт: https://dmitriy1105.github.io/swenson/. Результаты получены в эмуляции Chromium.
+
+</div>
+
+<section id="overview">
+
+<h2>Общая сводка</h2>
+
+<div class="cards">
+
+<div class="metric">
+<strong>0</strong>
+<span>Замечаний по структуре</span>
+</div>
+
+<div class="metric">
+<strong>0</strong>
+<span>Визуальных замечаний</span>
+</div>
+
+<div class="metric">
+<strong>0</strong>
+<span>Объединённых проблем</span>
+</div>
+
+<div class="metric">
+<strong>7</strong>
+<span>Устройств проверено</span>
+</div>
+
+<div class="metric">
+<strong>0</strong>
+<span>Скриншотов-доказательств</span>
+</div>
+
+<div class="metric">
+<strong>0</strong>
+<span>Ошибок производительности</span>
+</div>
+
+</div>
+
+</section>
+
+<section id="qa-work-volume" class="section panel">
+<h2>Объём выполненной работы</h2>
+<p>Показатели рассчитаны по фактически сформированным отчётам этого запуска.</p>
+<div class="qa-volume-grid">
+<div class="qa-volume-card"><strong>21</strong><span>Завершённых прогонов проверок по устройствам и направлениям (не число отдельных тест-кейсов)</span></div>
+<div class="qa-volume-card"><strong>7</strong><span>Профилей устройств проверено в эмуляции</span></div>
+<div class="qa-volume-card"><strong>7,238</strong><span>Записей DOM проанализировано суммарно по профилям</span></div>
+<div class="qa-volume-card"><strong>21</strong><span>Измерений производительности выполнено</span></div>
+<div class="qa-volume-card"><strong>7</strong><span>Скриншотов устройств сохранено</span></div>
+<div class="qa-volume-card"><strong>84</strong><span>Изображений проверено по профилям</span></div>
+<div class="qa-volume-card"><strong>0</strong><span>Видимых ссылок проанализировано по профилям</span></div>
+<div class="qa-volume-card"><strong>62</strong><span>Видимых кнопок и элементов управления проанализировано</span></div>
+<div class="qa-volume-card"><strong>21</strong><span>Сетевых запросов учтено в отчёте производительности</span></div>
+</div>
+<div class="qa-method-note">
+<b>Что означают результаты простыми словами:</b>
+<ul>
+<li><b>Визуальная проверка</b> — оценка того, как страница выглядит на экранах разных размеров: не обрезается ли содержимое и помещаются ли элементы.</li>
+<li><b>Структура страницы и навигация</b> — автоматический анализ ссылок, кнопок, меню, переходов внутри страницы и изображений.</li>
+<li><b>Производительность</b> — замеры времени ответа и загрузки страницы, а также регистрация сетевых и JavaScript-ошибок.</li>
+<li><b>DOM-элементы</b> — элементы, из которых состоит страница (заголовки, блоки, ссылки, кнопки и другие объекты); это объём анализа, а не число найденных дефектов.</li>
+</ul>
+<b>Как читать количество:</b> «завершённые прогоны» — число сочетаний направления проверки и профиля устройства, для которых есть запись в соответствующем отчёте. Это не количество уникальных тест-кейсов: единый счётчик тест-кейсов в исходных отчётах не предусмотрен. Ссылки, кнопки и DOM-записи суммируются по профилям и могут повторяться на разных экранах.
+<br><b>Ограничение метода:</b> устройства эмулировались в Chromium. Это не физическое тестирование на смартфонах. Скриншоты показывают только область экрана в момент захвата.
+<br>Изображения: успешно загружено 41, ошибки загрузки 0, загрузка не завершилась за отведённое время 36.
+</div>
+</section>
+
+
+<section id="qa-automation-stack" class="section panel">
+<h2>Как выполнялась автоматизированная проверка</h2>
+<p>Проверка выполнялась программно: браузер открывал сайт, собирал данные и сохранял результаты в отчёты. Это не ручной просмотр каждой страницы и не тестирование на физических смартфонах.</p>
+<div class="qa-tool-grid">
+  <div class="qa-tool-card"><b>Python</b><span>Запуск сценариев проверки, обработка результатов и формирование отчётов.</span></div>
+  <div class="qa-tool-card"><b>Playwright</b><span>Автоматическое управление браузером, открытие страниц, сбор сведений и создание скриншотов.</span></div>
+  <div class="qa-tool-card"><b>Chromium</b><span>Браузерный движок, в котором выполнялись проверки с эмуляцией профилей устройств.</span></div>
+  <div class="qa-tool-card"><b>Pillow (PIL)</b><span>Проверка целостности и параметров сохранённых изображений.</span></div>
+  <div class="qa-tool-card"><b>pandas</b><span>Сведение табличных результатов и подготовка CSV-отчётов.</span></div>
+  <div class="qa-tool-card"><b>HTML + CSS + JSON</b><span>Представление итогов в веб-дашборде и структурированное хранение результатов.</span></div>
+</div>
+<div class="qa-method-note">
+<b>Что это означает:</b> сценарии выполняются автоматически по заданным правилам. Специалисту остаётся изучить найденные замечания, проверить контекст и принять решение об их исправлении. Эмуляция Chromium помогает оценить адаптивность интерфейса, но не заменяет проверку на реальных устройствах и в других браузерных движках.
+</div>
+<p><b>Документация:</b> <a href="https://playwright.dev/python/docs/emulation" target="_blank" rel="noopener">Playwright — эмуляция устройств</a> · <a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Playwright for Python</a>.</p>
+</section>
+
+
+<section id="qa-report-files" class="section panel">
+<h2>Подробные результаты проверки</h2>
+<p>Для изучения деталей доступны исходные отчёты. JSON содержит структурированные данные, CSV можно открыть в Excel или другой табличной программе.</p>
+<div class="qa-report-links">
+<a href="visual_qa_report.json" target="_blank" rel="noopener">Визуальная проверка<small>Сводка результатов и найденных визуальных замечаний</small></a>
+<a href="visual_qa_issues.csv" target="_blank" rel="noopener">Визуальные замечания (CSV)<small>Таблица замечаний для сортировки и анализа</small></a>
+<a href="performance_report.json" target="_blank" rel="noopener">Производительность (JSON)<small>Подробные измерения и сводные показатели</small></a>
+<a href="performance_comparison.csv" target="_blank" rel="noopener">Сравнение производительности (CSV)<small>Сравнительная таблица по профилям устройств</small></a>
+<a href="dom_analyzer_summary.json" target="_blank" rel="noopener">DOM-анализ (JSON)<small>Сводка автоматического анализа структуры страницы</small></a>
+<a href="mobile_dom_issues.csv" target="_blank" rel="noopener">DOM-замечания (CSV)<small>Список обнаруженных проблем структуры и элементов</small></a>
+<a href="dom_structure_audit.json" target="_blank" rel="noopener">Аудит структуры (JSON)<small>Результаты анализа элементов, изображений и навигации</small></a>
+<a href="unified_qa_report.json" target="_blank" rel="noopener">Объединённый отчёт (JSON)<small>Сводный результат нескольких направлений проверки</small></a>
+<a href="unified_qa_issues.csv" target="_blank" rel="noopener">Общий список замечаний (CSV)<small>Сводная таблица зарегистрированных проблем</small></a>
+<a href="unified_qa_evidence.json" target="_blank" rel="noopener">Доказательства (JSON)<small>Ссылки и метаданные материалов, подтверждающих результаты</small></a>
+<a href="unified_qa_dashboard_summary.json" target="_blank" rel="noopener">Краткая сводка (JSON)<small>Ключевые показатели дашборда в машиночитаемом виде</small></a>
+<a href="assets/device_screenshots/manifest.json" target="_blank" rel="noopener">Манифест скриншотов (JSON)<small>Список семи снимков, размеры и контрольные суммы</small></a>
+</div>
+<div class="qa-method-note">
+<b>Примечание:</b> ссылки на файлы открываются после публикации соответствующих материалов в каталоге assets репозитория. Если конкретный файл отсутствует в опубликованном снимке, ссылка может вернуть ошибку 404.
+</div>
+</section>
+
+
+<section id="qa-device-evidence" class="section panel">
+<h2>Скриншоты проверенных устройств</h2>
+<p>Ниже представлены исходные снимки экранов, полученные во время автоматизированного прогона.</p>
+<div class="qa-evidence-grid">
+
+<div class="qa-evidence-card">
+<a href="assets/device_screenshots/iPhone_13.png" target="_blank" rel="noopener">
+<img src="assets/device_screenshots/iPhone_13.png" alt="Скриншот эмуляции iPhone 13" loading="lazy">
+</a>
+<p><b>iPhone 13</b> — 390 × 664 px</p>
+<p>Эмуляция Chromium · снимок области просмотра</p>
+</div>
+
+<div class="qa-evidence-card">
+<a href="assets/device_screenshots/iPhone_14.png" target="_blank" rel="noopener">
+<img src="assets/device_screenshots/iPhone_14.png" alt="Скриншот эмуляции iPhone 14" loading="lazy">
+</a>
+<p><b>iPhone 14</b> — 390 × 664 px</p>
+<p>Эмуляция Chromium · снимок области просмотра</p>
+</div>
+
+<div class="qa-evidence-card">
+<a href="assets/device_screenshots/Pixel_7.png" target="_blank" rel="noopener">
+<img src="assets/device_screenshots/Pixel_7.png" alt="Скриншот эмуляции Pixel 7" loading="lazy">
+</a>
+<p><b>Pixel 7</b> — 412 × 839 px</p>
+<p>Эмуляция Chromium · снимок области просмотра</p>
+</div>
+
+<div class="qa-evidence-card">
+<a href="assets/device_screenshots/Pixel_8.png" target="_blank" rel="noopener">
+<img src="assets/device_screenshots/Pixel_8.png" alt="Скриншот эмуляции Pixel 8" loading="lazy">
+</a>
+<p><b>Pixel 8</b> — 412 × 839 px</p>
+<p>Эмуляция Chromium · снимок области просмотра</p>
+</div>
+
+<div class="qa-evidence-card">
+<a href="assets/device_screenshots/Galaxy_S9plus.png" target="_blank" rel="noopener">
+<img src="assets/device_screenshots/Galaxy_S9plus.png" alt="Скриншот эмуляции Galaxy S9+" loading="lazy">
+</a>
+<p><b>Galaxy S9+</b> — 320 × 658 px</p>
+<p>Эмуляция Chromium · снимок области просмотра</p>
+</div>
+
+<div class="qa-evidence-card">
+<a href="assets/device_screenshots/Galaxy_S24.png" target="_blank" rel="noopener">
+<img src="assets/device_screenshots/Galaxy_S24.png" alt="Скриншот эмуляции Galaxy S24" loading="lazy">
+</a>
+<p><b>Galaxy S24</b> — 360 × 780 px</p>
+<p>Эмуляция Chromium · снимок области просмотра</p>
+</div>
+
+<div class="qa-evidence-card">
+<a href="assets/device_screenshots/iPad_Mini.png" target="_blank" rel="noopener">
+<img src="assets/device_screenshots/iPad_Mini.png" alt="Скриншот эмуляции iPad Mini" loading="lazy">
+</a>
+<p><b>iPad Mini</b> — 768 × 1024 px</p>
+<p>Эмуляция Chromium · снимок области просмотра</p>
+</div>
+
+</div>
+
+<p><a href="assets/device_screenshots/evidence_contact_sheet.png" target="_blank" rel="noopener">Открыть общую контактную таблицу всех устройств</a></p>
+
+<p><a href="assets/device_screenshots/manifest.json" target="_blank" rel="noopener">Открыть манифест скриншотов и контрольные суммы</a></p>
+<div class="qa-method-note">Скриншоты подтверждают состояние интерфейса в момент захвата, но не являются доказательством проверки всех интерактивных сценариев.</div>
+</section>
+
+
+
+
+
+<section id="qa-automation-stack" class="section panel">
+<h2>Как выполнялась автоматизированная проверка</h2>
+<p>Проверка выполнялась программно: браузер открывал сайт, собирал данные и сохранял результаты в отчёты. Это не ручной просмотр каждой страницы и не тестирование на физических смартфонах.</p>
+<div class="qa-tool-grid">
+  <div class="qa-tool-card"><b>Python</b><span>Запуск сценариев проверки, обработка результатов и формирование отчётов.</span></div>
+  <div class="qa-tool-card"><b>Playwright</b><span>Автоматическое управление браузером, открытие страниц, сбор сведений и создание скриншотов.</span></div>
+  <div class="qa-tool-card"><b>Chromium</b><span>Браузерный движок, в котором выполнялись проверки с эмуляцией профилей устройств.</span></div>
+  <div class="qa-tool-card"><b>Pillow (PIL)</b><span>Проверка целостности и параметров сохранённых изображений.</span></div>
+  <div class="qa-tool-card"><b>pandas</b><span>Сведение табличных результатов и подготовка CSV-отчётов.</span></div>
+  <div class="qa-tool-card"><b>HTML + CSS + JSON</b><span>Представление итогов в веб-дашборде и структурированное хранение результатов.</span></div>
+</div>
+<div class="qa-method-note">
+<b>Что это означает:</b> сценарии выполняются автоматически по заданным правилам. Специалисту остаётся изучить найденные замечания, проверить контекст и принять решение об их исправлении. Эмуляция Chromium помогает оценить адаптивность интерфейса, но не заменяет проверку на реальных устройствах и в других браузерных движках.
+</div>
+<p><b>Документация:</b> <a href="https://playwright.dev/python/docs/emulation" target="_blank" rel="noopener">Playwright — эмуляция устройств</a> · <a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Playwright for Python</a>.</p>
+</section>
+
+
+<section id="qa-report-files" class="section panel">
+<h2>Подробные результаты проверки</h2>
+<p>Для изучения деталей доступны исходные отчёты. JSON содержит структурированные данные, CSV можно открыть в Excel или другой табличной программе.</p>
+<div class="qa-report-links">
+<a href="visual_qa_report.json" target="_blank" rel="noopener">Визуальная проверка<small>Сводка результатов и найденных визуальных замечаний</small></a>
+<a href="visual_qa_issues.csv" target="_blank" rel="noopener">Визуальные замечания (CSV)<small>Таблица замечаний для сортировки и анализа</small></a>
+<a href="performance_report.json" target="_blank" rel="noopener">Производительность (JSON)<small>Подробные измерения и сводные показатели</small></a>
+<a href="performance_comparison.csv" target="_blank" rel="noopener">Сравнение производительности (CSV)<small>Сравнительная таблица по профилям устройств</small></a>
+<a href="dom_analyzer_summary.json" target="_blank" rel="noopener">DOM-анализ (JSON)<small>Сводка автоматического анализа структуры страницы</small></a>
+<a href="mobile_dom_issues.csv" target="_blank" rel="noopener">DOM-замечания (CSV)<small>Список обнаруженных проблем структуры и элементов</small></a>
+<a href="dom_structure_audit.json" target="_blank" rel="noopener">Аудит структуры (JSON)<small>Результаты анализа элементов, изображений и навигации</small></a>
+<a href="unified_qa_report.json" target="_blank" rel="noopener">Объединённый отчёт (JSON)<small>Сводный результат нескольких направлений проверки</small></a>
+<a href="unified_qa_issues.csv" target="_blank" rel="noopener">Общий список замечаний (CSV)<small>Сводная таблица зарегистрированных проблем</small></a>
+<a href="unified_qa_evidence.json" target="_blank" rel="noopener">Доказательства (JSON)<small>Ссылки и метаданные материалов, подтверждающих результаты</small></a>
+<a href="unified_qa_dashboard_summary.json" target="_blank" rel="noopener">Краткая сводка (JSON)<small>Ключевые показатели дашборда в машиночитаемом виде</small></a>
+<a href="assets/device_screenshots/manifest.json" target="_blank" rel="noopener">Манифест скриншотов (JSON)<small>Список семи снимков, размеры и контрольные суммы</small></a>
+</div>
+<div class="qa-method-note">
+<b>Примечание:</b> ссылки на файлы открываются после публикации соответствующих материалов в каталоге assets репозитория. Если конкретный файл отсутствует в опубликованном снимке, ссылка может вернуть ошибку 404.
+</div>
+</section>
+
+
+
+
+
+
+
+
+<section id="qa-automation-stack" class="section panel">
+<h2>Как выполнялась автоматизированная проверка</h2>
+<p>Проверка выполнялась программно: браузер открывал сайт, собирал данные и сохранял результаты в отчёты. Это не ручной просмотр каждой страницы и не тестирование на физических смартфонах.</p>
+<div class="qa-tool-grid">
+  <div class="qa-tool-card"><b>Python</b><span>Запуск сценариев проверки, обработка результатов и формирование отчётов.</span></div>
+  <div class="qa-tool-card"><b>Playwright</b><span>Автоматическое управление браузером, открытие страниц, сбор сведений и создание скриншотов.</span></div>
+  <div class="qa-tool-card"><b>Chromium</b><span>Браузерный движок, в котором выполнялись проверки с эмуляцией профилей устройств.</span></div>
+  <div class="qa-tool-card"><b>Pillow (PIL)</b><span>Проверка целостности и параметров сохранённых изображений.</span></div>
+  <div class="qa-tool-card"><b>pandas</b><span>Сведение табличных результатов и подготовка CSV-отчётов.</span></div>
+  <div class="qa-tool-card"><b>HTML + CSS + JSON</b><span>Представление итогов в веб-дашборде и структурированное хранение результатов.</span></div>
+</div>
+<div class="qa-method-note">
+<b>Что это означает:</b> сценарии выполняются автоматически по заданным правилам. Специалисту остаётся изучить найденные замечания, проверить контекст и принять решение об их исправлении. Эмуляция Chromium помогает оценить адаптивность интерфейса, но не заменяет проверку на реальных устройствах и в других браузерных движках.
+</div>
+<p><b>Документация:</b> <a href="https://playwright.dev/python/docs/emulation" target="_blank" rel="noopener">Playwright — эмуляция устройств</a> · <a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Playwright for Python</a>.</p>
+</section>
+
+
+<section id="qa-report-files" class="section panel">
+<h2>Подробные результаты проверки</h2>
+<p>Для изучения деталей доступны исходные отчёты. JSON содержит структурированные данные, CSV можно открыть в Excel или другой табличной программе.</p>
+<div class="qa-report-links">
+<a href="visual_qa_report.json" target="_blank" rel="noopener">Визуальная проверка<small>Сводка результатов и найденных визуальных замечаний</small></a>
+<a href="visual_qa_issues.csv" target="_blank" rel="noopener">Визуальные замечания (CSV)<small>Таблица замечаний для сортировки и анализа</small></a>
+<a href="performance_report.json" target="_blank" rel="noopener">Производительность (JSON)<small>Подробные измерения и сводные показатели</small></a>
+<a href="performance_comparison.csv" target="_blank" rel="noopener">Сравнение производительности (CSV)<small>Сравнительная таблица по профилям устройств</small></a>
+<a href="dom_analyzer_summary.json" target="_blank" rel="noopener">DOM-анализ (JSON)<small>Сводка автоматического анализа структуры страницы</small></a>
+<a href="mobile_dom_issues.csv" target="_blank" rel="noopener">DOM-замечания (CSV)<small>Список обнаруженных проблем структуры и элементов</small></a>
+<a href="dom_structure_audit.json" target="_blank" rel="noopener">Аудит структуры (JSON)<small>Результаты анализа элементов, изображений и навигации</small></a>
+<a href="unified_qa_report.json" target="_blank" rel="noopener">Объединённый отчёт (JSON)<small>Сводный результат нескольких направлений проверки</small></a>
+<a href="unified_qa_issues.csv" target="_blank" rel="noopener">Общий список замечаний (CSV)<small>Сводная таблица зарегистрированных проблем</small></a>
+<a href="unified_qa_evidence.json" target="_blank" rel="noopener">Доказательства (JSON)<small>Ссылки и метаданные материалов, подтверждающих результаты</small></a>
+<a href="unified_qa_dashboard_summary.json" target="_blank" rel="noopener">Краткая сводка (JSON)<small>Ключевые показатели дашборда в машиночитаемом виде</small></a>
+<a href="assets/device_screenshots/manifest.json" target="_blank" rel="noopener">Манифест скриншотов (JSON)<small>Список семи снимков, размеры и контрольные суммы</small></a>
+</div>
+<div class="qa-method-note">
+<b>Примечание:</b> ссылки на файлы открываются после публикации соответствующих материалов в каталоге assets репозитория. Если конкретный файл отсутствует в опубликованном снимке, ссылка может вернуть ошибку 404.
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<section id="dom">
+
+<h2>Проверка структуры и содержания</h2>
+
+<div class="panel">
+
+<p>
+Проверка размеров текста, кнопок, ссылок,
+элементов навигации и структуры страницы.
+</p>
+
+<p>Количество замечаний: <b>0</b></p>
+
+</div>
+
+</section>
+
+<section id="visual">
+
+<h2>Проверка внешнего вида</h2>
+
+<div class="panel">
+
+<p>
+Проверка расположения элементов,
+переполнения экрана и визуальных пересечений.
+</p>
+
+<p>Количество замечаний: <b>0</b></p>
+
+</div>
+
+</section>
+
+<section id="performance">
+
+<h2>Скорость и стабильность работы</h2>
+
+<div class="panel">
+
+<p>
+Результаты измерения времени загрузки,
+сетевых запросов и ошибок.
+</p>
+
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Устройство</th>
+      <th>Размер экрана</th>
+      <th>repetitions</th>
+      <th>Ответ сервера, мс</th>
+      <th>ttfb_p95_ms</th>
+      <th>Загрузка структуры, мс</th>
+      <th>dom_p95_ms</th>
+      <th>Полная загрузка, мс</th>
+      <th>load_p95_ms</th>
+      <th>transfer_median_kb</th>
+      <th>Запросы</th>
+      <th>Ошибки сценариев</th>
+      <th>Ошибки сети</th>
+      <th>Ошибки сервера</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>iPhone 13</td>
+      <td>390x664</td>
+      <td>3</td>
+      <td>289.7</td>
+      <td>345.3</td>
+      <td>731.3</td>
+      <td>778.9</td>
+      <td>731.5</td>
+      <td>779.1</td>
+      <td>30.25</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>iPhone 14</td>
+      <td>390x664</td>
+      <td>3</td>
+      <td>294.0</td>
+      <td>340.9</td>
+      <td>721.8</td>
+      <td>989.2</td>
+      <td>721.9</td>
+      <td>989.5</td>
+      <td>30.25</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Pixel 7</td>
+      <td>412x839</td>
+      <td>3</td>
+      <td>294.9</td>
+      <td>316.7</td>
+      <td>768.1</td>
+      <td>936.7</td>
+      <td>768.3</td>
+      <td>937.0</td>
+      <td>30.25</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Pixel 8</td>
+      <td>412x839</td>
+      <td>3</td>
+      <td>297.8</td>
+      <td>309.6</td>
+      <td>719.5</td>
+      <td>734.9</td>
+      <td>719.7</td>
+      <td>735.1</td>
+      <td>30.25</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Galaxy S9+</td>
+      <td>320x658</td>
+      <td>3</td>
+      <td>292.0</td>
+      <td>320.2</td>
+      <td>787.2</td>
+      <td>916.7</td>
+      <td>787.4</td>
+      <td>916.9</td>
+      <td>30.25</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Galaxy S24</td>
+      <td>360x780</td>
+      <td>3</td>
+      <td>294.1</td>
+      <td>297.3</td>
+      <td>741.3</td>
+      <td>747.4</td>
+      <td>741.4</td>
+      <td>747.6</td>
+      <td>30.25</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>iPad Mini</td>
+      <td>768x1024</td>
+      <td>3</td>
+      <td>295.0</td>
+      <td>295.0</td>
+      <td>721.7</td>
+      <td>726.8</td>
+      <td>721.7</td>
+      <td>727.0</td>
+      <td>30.25</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+</section>
+
+<section id="devices">
+
+<h2>Устройства и результаты тестирования</h2>
+
+<div class="panel">
+
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Устройство</th>
+      <th>Экран</th>
+      <th>Переполнение</th>
+      <th>Элементов проверено</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>iPhone 13</td>
+      <td>390 × 664</td>
+      <td>Не обнаружено</td>
+      <td>1034</td>
+    </tr>
+    <tr>
+      <td>iPhone 14</td>
+      <td>390 × 664</td>
+      <td>Не обнаружено</td>
+      <td>1034</td>
+    </tr>
+    <tr>
+      <td>Pixel 7</td>
+      <td>412 × 839</td>
+      <td>Не обнаружено</td>
+      <td>1034</td>
+    </tr>
+    <tr>
+      <td>Pixel 8</td>
+      <td>412 × 839</td>
+      <td>Не обнаружено</td>
+      <td>1034</td>
+    </tr>
+    <tr>
+      <td>Galaxy S9+</td>
+      <td>320 × 658</td>
+      <td>Не обнаружено</td>
+      <td>1034</td>
+    </tr>
+    <tr>
+      <td>Galaxy S24</td>
+      <td>360 × 780</td>
+      <td>Не обнаружено</td>
+      <td>1034</td>
+    </tr>
+    <tr>
+      <td>iPad Mini</td>
+      <td>768 × 1024</td>
+      <td>Не обнаружено</td>
+      <td>1034</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+</section>
+
+<section id="defects">
+
+<h2>Реестр дефектов</h2>
+
+
+
+</section>
+
+
+
+
+
+
+
+</main>
+
+<footer>
+
+SWENSON Mobile QA — Local Testing Framework v1.0
+
+</footer>
+
+</body>
+</html>

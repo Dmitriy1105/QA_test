@@ -1,0 +1,57 @@
+{
+    "project": "SWENSON Mobile QA",
+    "module": "Unified QA Engine",
+    "version": "1.0",
+    "timestamp": "2026-12-06T01:26:33.688683",
+    "test_environment": {
+        "source": "REAL_WEBSITE",
+        "browser": "Chromium",
+        "engine": "Playwright"
+    },
+    "components": {
+        "DOM": {
+            "version": "1.0",
+            "input": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\smoke_tests\\dom_analyzer_summary.json"
+        },
+        "VISUAL": {
+            "version": "1.1",
+            "input": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\visual_qa\\reports\\visual_qa_report.json"
+        },
+        "PERFORMANCE": {
+            "version": "1.2",
+            "input": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\performance\\reports\\performance_report.json"
+        }
+    },
+    "summary": {
+        "total_findings": 0,
+        "before_deduplication": 0,
+        "duplicates_removed": 0,
+        "by_source": {},
+        "by_category": {},
+        "by_priority": {},
+        "by_device": {},
+        "modules": {
+            "DOM": {
+                "version": "1.0",
+                "findings": 0
+            },
+            "VISUAL": {
+                "version": "1.1",
+                "findings": 0
+            },
+            "PERFORMANCE": {
+                "version": "1.2",
+                "findings": 0
+            }
+        }
+    },
+    "issues": [],
+    "limitations": [
+        "Test source is selected centrally in CELL 00B",
+        "DOM source schema was normalized from available fields",
+        "Findings require manual validation",
+        "Performance metrics are not automatically classified as defects",
+        "Similar findings from different modules are preserved",
+        "Device profiles are Chromium emulations"
+    ]
+}

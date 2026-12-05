@@ -1,0 +1,112 @@
+{
+  "project": "SWENSON Mobile QA",
+  "target_url": "https://dmitriy1105.github.io/swenson/",
+  "created_at": "2026-12-06T02:05:30.625070+03:00",
+  "device_profiles": [
+    "iPhone 13",
+    "iPhone 14",
+    "Pixel 7",
+    "Pixel 8",
+    "Galaxy S9+",
+    "Galaxy S24",
+    "iPad Mini"
+  ],
+  "physical_devices_tested": false,
+  "screenshots_count": 7,
+  "screenshots": [
+    {
+      "device": "iPhone 13",
+      "file": "assets/device_screenshots/iPhone_13.png",
+      "viewport": 390,
+      "height": 664,
+      "width": 390,
+      "image_format": "PNG",
+      "size_bytes": 82192,
+      "sha256": "51610df9965243d93d233b7cdbf52dfcb69c2c6bb6f539d9259976bb17e0dbfd",
+      "capture_mode": "viewport screenshot",
+      "environment": "Chromium device emulation; not a physical device"
+    },
+    {
+      "device": "iPhone 14",
+      "file": "assets/device_screenshots/iPhone_14.png",
+      "viewport": 390,
+      "height": 664,
+      "width": 390,
+      "image_format": "PNG",
+      "size_bytes": 82192,
+      "sha256": "51610df9965243d93d233b7cdbf52dfcb69c2c6bb6f539d9259976bb17e0dbfd",
+      "capture_mode": "viewport screenshot",
+      "environment": "Chromium device emulation; not a physical device"
+    },
+    {
+      "device": "Pixel 7",
+      "file": "assets/device_screenshots/Pixel_7.png",
+      "viewport": 412,
+      "height": 839,
+      "width": 412,
+      "image_format": "PNG",
+      "size_bytes": 96686,
+      "sha256": "7bc2af0a7292a89f66785f232a12da117fa3a98d046d05a950d4ca8a9315f97f",
+      "capture_mode": "viewport screenshot",
+      "environment": "Chromium device emulation; not a physical device"
+    },
+    {
+      "device": "Pixel 8",
+      "file": "assets/device_screenshots/Pixel_8.png",
+      "viewport": 412,
+      "height": 839,
+      "width": 412,
+      "image_format": "PNG",
+      "size_bytes": 96686,
+      "sha256": "7bc2af0a7292a89f66785f232a12da117fa3a98d046d05a950d4ca8a9315f97f",
+      "capture_mode": "viewport screenshot",
+      "environment": "Chromium device emulation; not a physical device"
+    },
+    {
+      "device": "Galaxy S9+",
+      "file": "assets/device_screenshots/Galaxy_S9plus.png",
+      "viewport": 320,
+      "height": 658,
+      "width": 320,
+      "image_format": "PNG",
+      "size_bytes": 75526,
+      "sha256": "306f65bbd24de1cc55a1471543eb876d7d6fe4a1718d866ac196ff978a765fea",
+      "capture_mode": "viewport screenshot",
+      "environment": "Chromium device emulation; not a physical device"
+    },
+    {
+      "device": "Galaxy S24",
+      "file": "assets/device_screenshots/Galaxy_S24.png",
+      "viewport": 360,
+      "height": 780,
+      "width": 360,
+      "image_format": "PNG",
+      "size_bytes": 87823,
+      "sha256": "ff365eb32865388cf8128871625ac94795e276ae18d620195d9b7c9267296d1a",
+      "capture_mode": "viewport screenshot",
+      "environment": "Chromium device emulation; not a physical device"
+    },
+    {
+      "device": "iPad Mini",
+      "file": "assets/device_screenshots/iPad_Mini.png",
+      "viewport": 768,
+      "height": 1024,
+      "width": 768,
+      "image_format": "PNG",
+      "size_bytes": 173524,
+      "sha256": "2eac81071199267926739189807da58d32fc261b9271fc943434da3946fd89da",
+      "capture_mode": "viewport screenshot",
+      "environment": "Chromium device emulation; not a physical device"
+    }
+  ],
+  "contact_sheet": {
+    "file": "assets/device_screenshots/evidence_contact_sheet.png",
+    "size_bytes": 538949,
+    "sha256": "12cb14d7a67898e1a899335e4f0c5f2847c9ff1b4589b0aabbb9684aff89233c"
+  },
+  "limitations": [
+    "Скриншоты получены в headless Chromium с эмуляцией профилей устройств.",
+    "Они не заменяют проверку на физических смартфонах и планшетах.",
+    "Скриншот фиксирует только текущую область просмотра, а не всю страницу."
+  ]
+}

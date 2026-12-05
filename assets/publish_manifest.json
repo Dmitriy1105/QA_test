@@ -1,0 +1,143 @@
+{
+    "project": "SWENSON Mobile QA",
+    "project_code": "SWENSON",
+    "target_url": "https://dmitriy1105.github.io/swenson/",
+    "target_host": "dmitriy1105.github.io",
+    "test_source": "REAL_WEBSITE",
+    "publication_version": "3.5",
+    "publication_policy": "replace_current_snapshot",
+    "repository": "Dmitriy1105/QA_test",
+    "branch": "main",
+    "assets_directory": "assets",
+    "published_at_utc": "2026-12-05T23:09:42.331981+00:00",
+    "device_profiles": [
+        "Galaxy S24",
+        "Galaxy S9+",
+        "Pixel 7",
+        "Pixel 8",
+        "iPad Mini",
+        "iPhone 13",
+        "iPhone 14"
+    ],
+    "device_profile_count": 7,
+    "evidence_file_count": 9,
+    "files": [
+        {
+            "path": "assets/assets/device_screenshots/Galaxy_S24.png",
+            "size_bytes": 87823,
+            "sha256": "ff365eb32865388cf8128871625ac94795e276ae18d620195d9b7c9267296d1a"
+        },
+        {
+            "path": "assets/assets/device_screenshots/Galaxy_S9plus.png",
+            "size_bytes": 75526,
+            "sha256": "306f65bbd24de1cc55a1471543eb876d7d6fe4a1718d866ac196ff978a765fea"
+        },
+        {
+            "path": "assets/assets/device_screenshots/Pixel_7.png",
+            "size_bytes": 96686,
+            "sha256": "7bc2af0a7292a89f66785f232a12da117fa3a98d046d05a950d4ca8a9315f97f"
+        },
+        {
+            "path": "assets/assets/device_screenshots/Pixel_8.png",
+            "size_bytes": 96686,
+            "sha256": "7bc2af0a7292a89f66785f232a12da117fa3a98d046d05a950d4ca8a9315f97f"
+        },
+        {
+            "path": "assets/assets/device_screenshots/evidence_contact_sheet.png",
+            "size_bytes": 538949,
+            "sha256": "12cb14d7a67898e1a899335e4f0c5f2847c9ff1b4589b0aabbb9684aff89233c"
+        },
+        {
+            "path": "assets/assets/device_screenshots/iPad_Mini.png",
+            "size_bytes": 173524,
+            "sha256": "2eac81071199267926739189807da58d32fc261b9271fc943434da3946fd89da"
+        },
+        {
+            "path": "assets/assets/device_screenshots/iPhone_13.png",
+            "size_bytes": 82192,
+            "sha256": "51610df9965243d93d233b7cdbf52dfcb69c2c6bb6f539d9259976bb17e0dbfd"
+        },
+        {
+            "path": "assets/assets/device_screenshots/iPhone_14.png",
+            "size_bytes": 82192,
+            "sha256": "51610df9965243d93d233b7cdbf52dfcb69c2c6bb6f539d9259976bb17e0dbfd"
+        },
+        {
+            "path": "assets/assets/device_screenshots/manifest.json",
+            "size_bytes": 4036,
+            "sha256": "370e7b104804c9a972037775f4072db85b60f7474691104e9d7a5480868ee7b7"
+        },
+        {
+            "path": "assets/developer_defect_report.json",
+            "size_bytes": 1161,
+            "sha256": "c1c9cce35412dd4ba498eec1e0193dae6d4f6a15267907a4d84ec4bebcbb5605"
+        },
+        {
+            "path": "assets/dom_analyzer_summary.json",
+            "size_bytes": 7383,
+            "sha256": "002e30c84fb24bc261fe8c0aa600b1532aa40bb344ffcf5d935915346010f68d"
+        },
+        {
+            "path": "assets/dom_structure_audit.json",
+            "size_bytes": 64089,
+            "sha256": "858e5bc4895b0ed61893786b684bf2a6bdbab912f78be70bcd08ae74a990b617"
+        },
+        {
+            "path": "assets/mobile_dom_issues.csv",
+            "size_bytes": 49,
+            "sha256": "87f5a094d10f768580a3120d3dd811cdf95e0652a0e9fd39806f70e34d62fe56"
+        },
+        {
+            "path": "assets/performance_comparison.csv",
+            "size_bytes": 679,
+            "sha256": "33b4af2a8083f717c971d0222df6ca800eb36c6164722f3af3784f745671f605"
+        },
+        {
+            "path": "assets/performance_raw_measurements.json",
+            "size_bytes": 21834,
+            "sha256": "2e7af488cee8e4b84f1c7d1e4ba0ad6b5d7e5f46be1a379db37d47554f0b7b05"
+        },
+        {
+            "path": "assets/performance_report.json",
+            "size_bytes": 29349,
+            "sha256": "decc1fc77901020f43937dd12be3f92217427cbfe341b8907ecf954fd9c08b2b"
+        },
+        {
+            "path": "assets/unified_qa_dashboard.html",
+            "size_bytes": 38872,
+            "sha256": "c8b832ba7c01b6a32124b1635b8185d536d5bbb721b0e0e58537b2e75eb2e567"
+        },
+        {
+            "path": "assets/unified_qa_dashboard_summary.json",
+            "size_bytes": 2216,
+            "sha256": "890fcb23b8cedd01d09b1fb5985d31399ce1a0de9ecf36e80620a0442205f369"
+        },
+        {
+            "path": "assets/unified_qa_evidence.json",
+            "size_bytes": 2,
+            "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+            "path": "assets/unified_qa_issues.csv",
+            "size_bytes": 5,
+            "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+        },
+        {
+            "path": "assets/unified_qa_report.json",
+            "size_bytes": 1900,
+            "sha256": "1095231d8d499e8e852e2ee0324b04649a3d9c4933f11fc0e03563ce1ef8aa26"
+        },
+        {
+            "path": "assets/visual_qa_issues.csv",
+            "size_bytes": 162,
+            "sha256": "ec94bfa5c3e9648bebabffab4754e8bc746d59aa8a0cf3e152211b04d36d5313"
+        },
+        {
+            "path": "assets/visual_qa_report.json",
+            "size_bytes": 7604,
+            "sha256": "4578d71d2ff63628102b7863371dddcb74c8c869e2e49de1223a984a74c9f97c"
+        }
+    ],
+    "history_policy": "The main branch is replaced with a new root commit containing only this publication snapshot.",
+    "note": "This manifest describes the uploaded snapshot. The resulting commit SHA is printed by the publisher and saved in the local publication_result.json."
+}

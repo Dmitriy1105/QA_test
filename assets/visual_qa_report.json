@@ -1,0 +1,229 @@
+{
+    "project": "SWENSON Mobile QA",
+    "module": "Visual QA Analyzer",
+    "version": "1.2",
+    "timestamp": "2026-12-06T01:22:48.315892",
+    "test_environment": {
+        "browser": "Chromium",
+        "engine": "Playwright",
+        "mode": "headless",
+        "test_source": "REAL_WEBSITE",
+        "target_url": "https://dmitriy1105.github.io/swenson/"
+    },
+    "devices_tested": [
+        "iPhone 13",
+        "iPhone 14",
+        "Pixel 7",
+        "Pixel 8",
+        "Galaxy S9+",
+        "Galaxy S24",
+        "iPad Mini"
+    ],
+    "screenshots": [
+        {
+            "device": "iPhone 13",
+            "filename": "iPhone_13.png",
+            "path": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\visual_qa\\screenshots\\iPhone_13.png",
+            "width": 390,
+            "height": 664,
+            "pixels": 258960,
+            "format": "PNG",
+            "mode": "RGB",
+            "file_size_kb": 80.27,
+            "valid": true,
+            "validation_error": null
+        },
+        {
+            "device": "iPhone 14",
+            "filename": "iPhone_14.png",
+            "path": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\visual_qa\\screenshots\\iPhone_14.png",
+            "width": 390,
+            "height": 664,
+            "pixels": 258960,
+            "format": "PNG",
+            "mode": "RGB",
+            "file_size_kb": 80.27,
+            "valid": true,
+            "validation_error": null
+        },
+        {
+            "device": "Pixel 7",
+            "filename": "Pixel_7.png",
+            "path": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\visual_qa\\screenshots\\Pixel_7.png",
+            "width": 412,
+            "height": 839,
+            "pixels": 345668,
+            "format": "PNG",
+            "mode": "RGB",
+            "file_size_kb": 94.42,
+            "valid": true,
+            "validation_error": null
+        },
+        {
+            "device": "Pixel 8",
+            "filename": "Pixel_8.png",
+            "path": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\visual_qa\\screenshots\\Pixel_8.png",
+            "width": 412,
+            "height": 839,
+            "pixels": 345668,
+            "format": "PNG",
+            "mode": "RGB",
+            "file_size_kb": 94.42,
+            "valid": true,
+            "validation_error": null
+        },
+        {
+            "device": "Galaxy S9+",
+            "filename": "Galaxy_S9plus.png",
+            "path": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\visual_qa\\screenshots\\Galaxy_S9plus.png",
+            "width": 320,
+            "height": 658,
+            "pixels": 210560,
+            "format": "PNG",
+            "mode": "RGB",
+            "file_size_kb": 73.76,
+            "valid": true,
+            "validation_error": null
+        },
+        {
+            "device": "Galaxy S24",
+            "filename": "Galaxy_S24.png",
+            "path": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\visual_qa\\screenshots\\Galaxy_S24.png",
+            "width": 360,
+            "height": 780,
+            "pixels": 280800,
+            "format": "PNG",
+            "mode": "RGB",
+            "file_size_kb": 85.76,
+            "valid": true,
+            "validation_error": null
+        },
+        {
+            "device": "iPad Mini",
+            "filename": "iPad_Mini.png",
+            "path": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\visual_qa\\screenshots\\iPad_Mini.png",
+            "width": 768,
+            "height": 1024,
+            "pixels": 786432,
+            "format": "PNG",
+            "mode": "RGB",
+            "file_size_kb": 169.46,
+            "valid": true,
+            "validation_error": null
+        }
+    ],
+    "geometry": {
+        "iPhone 13": {
+            "viewport": {
+                "width": 390,
+                "height": 664
+            },
+            "document_width": 390,
+            "horizontal_overflow": false,
+            "elements_count": 1034,
+            "elements_with_classes": 179,
+            "target_element": {
+                "found": false,
+                "reason": "CSS selector .wide-block not found"
+            }
+        },
+        "iPhone 14": {
+            "viewport": {
+                "width": 390,
+                "height": 664
+            },
+            "document_width": 390,
+            "horizontal_overflow": false,
+            "elements_count": 1034,
+            "elements_with_classes": 179,
+            "target_element": {
+                "found": false,
+                "reason": "CSS selector .wide-block not found"
+            }
+        },
+        "Pixel 7": {
+            "viewport": {
+                "width": 412,
+                "height": 839
+            },
+            "document_width": 412,
+            "horizontal_overflow": false,
+            "elements_count": 1034,
+            "elements_with_classes": 179,
+            "target_element": {
+                "found": false,
+                "reason": "CSS selector .wide-block not found"
+            }
+        },
+        "Pixel 8": {
+            "viewport": {
+                "width": 412,
+                "height": 839
+            },
+            "document_width": 412,
+            "horizontal_overflow": false,
+            "elements_count": 1034,
+            "elements_with_classes": 179,
+            "target_element": {
+                "found": false,
+                "reason": "CSS selector .wide-block not found"
+            }
+        },
+        "Galaxy S9+": {
+            "viewport": {
+                "width": 320,
+                "height": 658
+            },
+            "document_width": 320,
+            "horizontal_overflow": false,
+            "elements_count": 1034,
+            "elements_with_classes": 179,
+            "target_element": {
+                "found": false,
+                "reason": "CSS selector .wide-block not found"
+            }
+        },
+        "Galaxy S24": {
+            "viewport": {
+                "width": 360,
+                "height": 780
+            },
+            "document_width": 360,
+            "horizontal_overflow": false,
+            "elements_count": 1034,
+            "elements_with_classes": 179,
+            "target_element": {
+                "found": false,
+                "reason": "CSS selector .wide-block not found"
+            }
+        },
+        "iPad Mini": {
+            "viewport": {
+                "width": 768,
+                "height": 1024
+            },
+            "document_width": 768,
+            "horizontal_overflow": false,
+            "elements_count": 1034,
+            "elements_with_classes": 179,
+            "target_element": {
+                "found": false,
+                "reason": "CSS selector .wide-block not found"
+            }
+        }
+    },
+    "issues": [],
+    "issues_count": 0,
+    "target_detection": {
+        "selector": ".wide-block for fixture; first horizontal overflow candidate for real website",
+        "devices_detected": 0,
+        "total_devices": 7
+    },
+    "limitations": [
+        "Source selected centrally in CELL 00B: real website or local fixture",
+        "Coordinates obtained from browser DOM",
+        "Screenshot coordinate mapping is pending",
+        "Overlap detection requires visual review",
+        "Performance testing is separate"
+    ]
+}

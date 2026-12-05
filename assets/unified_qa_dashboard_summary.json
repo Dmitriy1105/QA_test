@@ -1,0 +1,48 @@
+{
+  "project": "SWENSON Mobile QA",
+  "dashboard_version": "1.0",
+  "timestamp": "2026-12-06T01:26:34.237564",
+  "source": "REAL_WEBSITE",
+  "dom_findings": 0,
+  "visual_findings": 0,
+  "unique_defects": 0,
+  "devices_tested": 7,
+  "evidence_images": 7,
+  "performance_errors": 0,
+  "image_navigation_audit": {
+    "devices_tested": 7,
+    "total_images": 84,
+    "failed_images": 0,
+    "pending_images": 36
+  },
+  "test_method": "Chromium + Playwright device emulation",
+  "physical_devices_tested": false,
+  "limitations": [
+    "Профили устройств эмулируются в Chromium; физические устройства не тестировались.",
+    "Результаты не подтверждают поведение Safari на iOS или нативного Chrome на Android.",
+    "Нулевое число найденных дефектов не является доказательством отсутствия всех проблем."
+  ],
+  "dashboard_file": "C:\\apex\\APEX\\МИФИ\\СНО\\betta_test\\SWENSON_Mobile_QA\\unified_qa\\dashboard\\SWENSON_Mobile_QA_Dashboard_RU.html",
+  "device_screenshots": 7,
+  "issue_evidence_images": 0,
+  "work_volume": {
+    "devices_emulated": 7,
+    "completed_profile_runs_across_reported_suites": 21,
+    "visual_profile_runs": 7,
+    "structure_image_navigation_profile_runs": 7,
+    "performance_profile_runs": 7,
+    "individual_test_case_count": null,
+    "individual_test_case_count_note": "Источники не содержат единого реестра отдельных тест-кейсов; показано количество завершённых прогонов по профилям и направлениям.",
+    "dom_element_records_across_profiles": 7238,
+    "performance_measurements": 21,
+    "network_requests_recorded_in_performance_summary": 21,
+    "screenshots": 7,
+    "images_inspected_across_profiles": 84,
+    "images_loaded": 41,
+    "images_failed": 0,
+    "images_pending": 36,
+    "visible_links_inspected_across_profiles": 0,
+    "visible_buttons_inspected_across_profiles": 62,
+    "physical_devices_tested": false
+  }
+}

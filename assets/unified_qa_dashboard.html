@@ -486,45 +486,6 @@ footer {
 
 
 
-<section id="qa-automation-stack" class="section panel">
-<h2>Как выполнялась автоматизированная проверка</h2>
-<p>Проверка выполнялась программно: браузер открывал сайт, собирал данные и сохранял результаты в отчёты. Это не ручной просмотр каждой страницы и не тестирование на физических смартфонах.</p>
-<div class="qa-tool-grid">
-  <div class="qa-tool-card"><b>Python</b><span>Запуск сценариев проверки, обработка результатов и формирование отчётов.</span></div>
-  <div class="qa-tool-card"><b>Playwright</b><span>Автоматическое управление браузером, открытие страниц, сбор сведений и создание скриншотов.</span></div>
-  <div class="qa-tool-card"><b>Chromium</b><span>Браузерный движок, в котором выполнялись проверки с эмуляцией профилей устройств.</span></div>
-  <div class="qa-tool-card"><b>Pillow (PIL)</b><span>Проверка целостности и параметров сохранённых изображений.</span></div>
-  <div class="qa-tool-card"><b>pandas</b><span>Сведение табличных результатов и подготовка CSV-отчётов.</span></div>
-  <div class="qa-tool-card"><b>HTML + CSS + JSON</b><span>Представление итогов в веб-дашборде и структурированное хранение результатов.</span></div>
-</div>
-<div class="qa-method-note">
-<b>Что это означает:</b> сценарии выполняются автоматически по заданным правилам. Специалисту остаётся изучить найденные замечания, проверить контекст и принять решение об их исправлении. Эмуляция Chromium помогает оценить адаптивность интерфейса, но не заменяет проверку на реальных устройствах и в других браузерных движках.
-</div>
-<p><b>Документация:</b> <a href="https://playwright.dev/python/docs/emulation" target="_blank" rel="noopener">Playwright — эмуляция устройств</a> · <a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Playwright for Python</a>.</p>
-</section>
-
-
-<section id="qa-report-files" class="section panel">
-<h2>Подробные результаты проверки</h2>
-<p>Для изучения деталей доступны исходные отчёты. JSON содержит структурированные данные, CSV можно открыть в Excel или другой табличной программе.</p>
-<div class="qa-report-links">
-<a href="visual_qa_report.json" target="_blank" rel="noopener">Визуальная проверка<small>Сводка результатов и найденных визуальных замечаний</small></a>
-<a href="visual_qa_issues.csv" target="_blank" rel="noopener">Визуальные замечания (CSV)<small>Таблица замечаний для сортировки и анализа</small></a>
-<a href="performance_report.json" target="_blank" rel="noopener">Производительность (JSON)<small>Подробные измерения и сводные показатели</small></a>
-<a href="performance_comparison.csv" target="_blank" rel="noopener">Сравнение производительности (CSV)<small>Сравнительная таблица по профилям устройств</small></a>
-<a href="dom_analyzer_summary.json" target="_blank" rel="noopener">DOM-анализ (JSON)<small>Сводка автоматического анализа структуры страницы</small></a>
-<a href="mobile_dom_issues.csv" target="_blank" rel="noopener">DOM-замечания (CSV)<small>Список обнаруженных проблем структуры и элементов</small></a>
-<a href="dom_structure_audit.json" target="_blank" rel="noopener">Аудит структуры (JSON)<small>Результаты анализа элементов, изображений и навигации</small></a>
-<a href="unified_qa_report.json" target="_blank" rel="noopener">Объединённый отчёт (JSON)<small>Сводный результат нескольких направлений проверки</small></a>
-<a href="unified_qa_issues.csv" target="_blank" rel="noopener">Общий список замечаний (CSV)<small>Сводная таблица зарегистрированных проблем</small></a>
-<a href="unified_qa_evidence.json" target="_blank" rel="noopener">Доказательства (JSON)<small>Ссылки и метаданные материалов, подтверждающих результаты</small></a>
-<a href="unified_qa_dashboard_summary.json" target="_blank" rel="noopener">Краткая сводка (JSON)<small>Ключевые показатели дашборда в машиночитаемом виде</small></a>
-<a href="assets/device_screenshots/manifest.json" target="_blank" rel="noopener">Манифест скриншотов (JSON)<small>Список семи снимков, размеры и контрольные суммы</small></a>
-</div>
-<div class="qa-method-note">
-<b>Примечание:</b> ссылки на файлы открываются после публикации соответствующих материалов в каталоге assets репозитория. Если конкретный файл отсутствует в опубликованном снимке, ссылка может вернуть ошибку 404.
-</div>
-</section>
 
 
 
@@ -533,45 +494,14 @@ footer {
 
 
 
-<section id="qa-automation-stack" class="section panel">
-<h2>Как выполнялась автоматизированная проверка</h2>
-<p>Проверка выполнялась программно: браузер открывал сайт, собирал данные и сохранял результаты в отчёты. Это не ручной просмотр каждой страницы и не тестирование на физических смартфонах.</p>
-<div class="qa-tool-grid">
-  <div class="qa-tool-card"><b>Python</b><span>Запуск сценариев проверки, обработка результатов и формирование отчётов.</span></div>
-  <div class="qa-tool-card"><b>Playwright</b><span>Автоматическое управление браузером, открытие страниц, сбор сведений и создание скриншотов.</span></div>
-  <div class="qa-tool-card"><b>Chromium</b><span>Браузерный движок, в котором выполнялись проверки с эмуляцией профилей устройств.</span></div>
-  <div class="qa-tool-card"><b>Pillow (PIL)</b><span>Проверка целостности и параметров сохранённых изображений.</span></div>
-  <div class="qa-tool-card"><b>pandas</b><span>Сведение табличных результатов и подготовка CSV-отчётов.</span></div>
-  <div class="qa-tool-card"><b>HTML + CSS + JSON</b><span>Представление итогов в веб-дашборде и структурированное хранение результатов.</span></div>
-</div>
-<div class="qa-method-note">
-<b>Что это означает:</b> сценарии выполняются автоматически по заданным правилам. Специалисту остаётся изучить найденные замечания, проверить контекст и принять решение об их исправлении. Эмуляция Chromium помогает оценить адаптивность интерфейса, но не заменяет проверку на реальных устройствах и в других браузерных движках.
-</div>
-<p><b>Документация:</b> <a href="https://playwright.dev/python/docs/emulation" target="_blank" rel="noopener">Playwright — эмуляция устройств</a> · <a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Playwright for Python</a>.</p>
-</section>
 
 
-<section id="qa-report-files" class="section panel">
-<h2>Подробные результаты проверки</h2>
-<p>Для изучения деталей доступны исходные отчёты. JSON содержит структурированные данные, CSV можно открыть в Excel или другой табличной программе.</p>
-<div class="qa-report-links">
-<a href="visual_qa_report.json" target="_blank" rel="noopener">Визуальная проверка<small>Сводка результатов и найденных визуальных замечаний</small></a>
-<a href="visual_qa_issues.csv" target="_blank" rel="noopener">Визуальные замечания (CSV)<small>Таблица замечаний для сортировки и анализа</small></a>
-<a href="performance_report.json" target="_blank" rel="noopener">Производительность (JSON)<small>Подробные измерения и сводные показатели</small></a>
-<a href="performance_comparison.csv" target="_blank" rel="noopener">Сравнение производительности (CSV)<small>Сравнительная таблица по профилям устройств</small></a>
-<a href="dom_analyzer_summary.json" target="_blank" rel="noopener">DOM-анализ (JSON)<small>Сводка автоматического анализа структуры страницы</small></a>
-<a href="mobile_dom_issues.csv" target="_blank" rel="noopener">DOM-замечания (CSV)<small>Список обнаруженных проблем структуры и элементов</small></a>
-<a href="dom_structure_audit.json" target="_blank" rel="noopener">Аудит структуры (JSON)<small>Результаты анализа элементов, изображений и навигации</small></a>
-<a href="unified_qa_report.json" target="_blank" rel="noopener">Объединённый отчёт (JSON)<small>Сводный результат нескольких направлений проверки</small></a>
-<a href="unified_qa_issues.csv" target="_blank" rel="noopener">Общий список замечаний (CSV)<small>Сводная таблица зарегистрированных проблем</small></a>
-<a href="unified_qa_evidence.json" target="_blank" rel="noopener">Доказательства (JSON)<small>Ссылки и метаданные материалов, подтверждающих результаты</small></a>
-<a href="unified_qa_dashboard_summary.json" target="_blank" rel="noopener">Краткая сводка (JSON)<small>Ключевые показатели дашборда в машиночитаемом виде</small></a>
-<a href="assets/device_screenshots/manifest.json" target="_blank" rel="noopener">Манифест скриншотов (JSON)<small>Список семи снимков, размеры и контрольные суммы</small></a>
-</div>
-<div class="qa-method-note">
-<b>Примечание:</b> ссылки на файлы открываются после публикации соответствующих материалов в каталоге assets репозитория. Если конкретный файл отсутствует в опубликованном снимке, ссылка может вернуть ошибку 404.
-</div>
-</section>
+
+
+
+
+
+
 
 
 
